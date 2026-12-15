@@ -9,10 +9,33 @@ App de agendamento para barbearias (Android e iOS), feito com React Native + Exp
 
 ## Como rodar
 
+Precisa do [Node.js](https://nodejs.org) (versão 18 ou mais nova).
+
 ```bash
 npm install
-npm run android   # ou: npm run ios
 ```
+
+**No navegador** (jeito mais rápido de ver as telas):
+
+```bash
+npm run web
+```
+
+Abre em `http://localhost:8081`. Para ver com cara de celular, abra as ferramentas do desenvolvedor (F12) e ative o modo de dispositivo (Ctrl+Shift+M).
+
+**No Android** (precisa do Android Studio com um emulador, ou de um celular com depuração USB ativada):
+
+```bash
+npm run android
+```
+
+**No iPhone** (só em Mac, com o Xcode instalado):
+
+```bash
+npm run ios
+```
+
+Na primeira vez, `android` e `ios` compilam o app nativo e podem levar vários minutos.
 
 ### Contas de teste
 
