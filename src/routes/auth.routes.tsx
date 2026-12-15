@@ -1,19 +1,18 @@
-
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { SignIn } from '../screens/SignIn';
-import { UserType } from '../screens/UserType';
-import { SignUp } from '../screens/SignUp';
+import { RootStackParamList } from '../@types/navigation';
+import { SignIn } from '../screens/auth/SignIn';
+import { SignUp } from '../screens/auth/SignUp';
+import { SignUpBarbershop } from '../screens/auth/SignUpBarbershop';
 
+const { Navigator, Screen } = createNativeStackNavigator<RootStackParamList>();
 
-const { Navigator, Screen } = createNativeStackNavigator();
-
-export function AuthRoutes() { 
+export function AuthRoutes() {
   return (
-    <Navigator screenOptions={{ headerShown: false }}>
-      <Screen name="login" component={SignIn} />
-      <Screen name='tipodeusuario' component={UserType}/>
-      <Screen name='signup' component={SignUp} options={ {title: 'teste'}}/>
+    <Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
+      <Screen name="signIn" component={SignIn} />
+      <Screen name="signUp" component={SignUp} />
+      <Screen name="signUpBarbershop" component={SignUpBarbershop} />
     </Navigator>
-  )
-} 
+  );
+}

@@ -3,10 +3,12 @@ import { extendTheme } from 'native-base';
 export const THEME = extendTheme({
   colors: {
     primary: {
-      700: '#996DFF'
+      700: '#996DFF',
+      500: '#B194FF',
     },
     secondary: {
-      700: '#FBA94C'
+      700: '#FBA94C',
+      500: '#FCC283',
     },
     green: {
       700: '#00875F',

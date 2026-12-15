@@ -1,42 +1,25 @@
-import { useState, useEffect } from 'react';
-import { NavigationContainer } from '@react-navigation/native';//
+import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { useTheme } from 'native-base';
 
-import { AuthRoutes } from '../routes/auth.routes';
-import { AppRoutes } from './app.routes';
+import { useApp } from '../contexts/AppContext';
+import { AuthRoutes } from './auth.routes';
+import { ClientRoutes } from './client.routes';
+import { BarberRoutes } from './barber.routes';
 
 export function Routes() {
+  const { colors } = useTheme();
+  const { user } = useApp();
 
-     //anota se esta carregando
-    //const [loading, setIsLoading] = useState(true);
-    //anota se o usuario esta autenticado
-    //const [user, setUser] = useState();
-
-    
- // useEffect(() => {
-    //const subscriber = auth()
-     // .onAuthStateChanged(response => {
-     //   setUser(response);
-      //  setIsLoading(false);
-     // });
-    
-     //return subscriber;
- //}, []);
-
-// if (loading) {
-  // return <Loading />
- // }
-
-  //return (
-   // <NavigationContainer>
-    //  {/* se usuario existe exibe as rotas autenticadas , se nao matem user na tela de login*/}
-     // {user ? <AppRoutes /> : <SignIn/>}
-  //  </NavigationContainer>
- // )
-//}
+  const theme = {
+    ...DefaultTheme,
+    colors: { ...DefaultTheme.colors, background: colors.gray[700] },
+  };
 
   return (
-    <NavigationContainer>
-      {<AuthRoutes/>}
+    <NavigationContainer theme={theme}>
+      {!user && <AuthRoutes />}
+      {user?.role === 'client' && <ClientRoutes />}
+      {user?.role === 'barber' && <BarberRoutes />}
     </NavigationContainer>
-  )
+  );
 }
