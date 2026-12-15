@@ -9,6 +9,7 @@ import { RootStackParamList } from '../@types/navigation';
 import { useApp } from '../contexts/AppContext';
 import { Button } from './Button';
 import { ConfirmDialog } from './ConfirmDialog';
+import { HEADER_PADDING, HEADER_ROW_HEIGHT } from './headerLayout';
 
 type Props = {
   visible: boolean;
@@ -54,8 +55,8 @@ export function SideMenu({ visible, onClose, headerHeight }: Props) {
     <RNModal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       {/* Faixa do cabeçalho: continua visível e o ícone fica roxo enquanto o menu está aberto */}
       <Pressable h={`${headerHeight}px`} onPress={onClose} accessibilityLabel="Fechar menu">
-        <HStack flex={1} justifyContent="flex-end" alignItems="flex-end" px={4} pb={3}>
-          <Box h="60px" justifyContent="center">
+        <HStack flex={1} justifyContent="flex-end" alignItems="flex-end" px={4} pb={`${HEADER_PADDING}px`}>
+          <Box h={`${HEADER_ROW_HEIGHT}px`} justifyContent="center">
             <IconButton
               icon={<List size={34} weight="bold" color={colors.primary[700]} />}
               onPress={onClose}

@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Logo from '../assets/new_logo2.svg';
 import { SideMenu } from './SideMenu';
+import { HEADER_PADDING, HEADER_ROW_HEIGHT, useHeaderHeight } from './headerLayout';
 
 type Props = {
   title?: string;
@@ -15,8 +16,6 @@ type Props = {
   showMenu?: boolean;
 };
 
-export const HEADER_CONTENT_HEIGHT = 72;
-
 export function Header({ title, showLogo = false, showBack = true, showMenu = true }: Props) {
   const { colors } = useTheme();
   const navigation = useNavigation();
@@ -24,13 +23,13 @@ export function Header({ title, showLogo = false, showBack = true, showMenu = tr
   const [menuOpen, setMenuOpen] = useState(false);
 
   const canGoBack = showBack && !showLogo && navigation.canGoBack();
-  const top = Math.max(insets.top, 24) + 8;
+  const headerHeight = useHeaderHeight();
 
   return (
-    <Box bg="gray.600" pt={`${top}px`} pb={3} px={4}>
-      <HStack h={`${HEADER_CONTENT_HEIGHT - 12}px`} alignItems="center" justifyContent="space-between">
+    <Box bg="gray.600" pt={`${insets.top + HEADER_PADDING}px`} pb={`${HEADER_PADDING}px`} px={4}>
+      <HStack h={`${HEADER_ROW_HEIGHT}px`} alignItems="center" justifyContent="space-between">
         {showLogo ? (
-          <Logo width={124} height={66} />
+          <Logo width={120} height={64} />
         ) : (
           <Box w={12}>
             {canGoBack && (
@@ -65,7 +64,7 @@ export function Header({ title, showLogo = false, showBack = true, showMenu = tr
       </HStack>
 
       {showMenu && (
-        <SideMenu visible={menuOpen} onClose={() => setMenuOpen(false)} headerHeight={top + HEADER_CONTENT_HEIGHT} />
+        <SideMenu visible={menuOpen} onClose={() => setMenuOpen(false)} headerHeight={headerHeight} />
       )}
     </Box>
   );
