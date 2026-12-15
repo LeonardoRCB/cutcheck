@@ -10,6 +10,7 @@ import { SearchInput } from '../../components/SearchInput';
 import { AppointmentCard } from '../../components/AppointmentCard';
 import { BarbershopCard } from '../../components/BarbershopCard';
 import { EmptyState } from '../../components/EmptyState';
+import { ListRefreshControl } from '../../components/ListRefreshControl';
 import { useApp } from '../../contexts/AppContext';
 import { matchesSearch } from '../../utils/format';
 
@@ -72,6 +73,7 @@ export function Checkins() {
           contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32 }}
           ItemSeparatorComponent={() => <Box h={3} />}
           keyboardShouldPersistTaps="handled"
+          refreshControl={<ListRefreshControl />}
           renderItem={({ item }) => (
             <AppointmentCard
               title={item.barbershop?.name ?? 'Barbearia'}
@@ -93,6 +95,7 @@ export function Checkins() {
           contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32 }}
           ItemSeparatorComponent={() => <Box h={3} />}
           keyboardShouldPersistTaps="handled"
+          refreshControl={<ListRefreshControl />}
           renderItem={({ item }) => (
             <BarbershopCard
               barbershop={item}

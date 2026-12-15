@@ -45,6 +45,9 @@ type AppContextData = {
 
   getUser: (id: string) => User | undefined;
 
+  /** Busca de novo agendamentos e barbearias (puxar a lista para baixo). */
+  refresh: () => Promise<void>;
+
   isFavorite: (barbershopId: string) => boolean;
   toggleFavorite: (barbershopId: string) => void;
 };
@@ -178,6 +181,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     )));
   }, [user]);
 
+  const refresh = useCallback(async () => {
+    // Sem backend ainda: só simula o tempo de uma requisição.
+    // Com a API, aqui entram as chamadas que recarregam barbearias, serviços e agendamentos.
+    await wait(1000);
+  }, []);
+
   const getUser = useCallback((id: string) => users.find(item => item.id === id), [users]);
 
   const isFavorite = useCallback(
@@ -219,6 +228,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         createAppointment,
         cancelAppointment,
         getUser,
+        refresh,
         isFavorite,
         toggleFavorite,
       }}

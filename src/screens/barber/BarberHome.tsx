@@ -7,10 +7,11 @@ import { Header } from '../../components/Header';
 import { SearchInput } from '../../components/SearchInput';
 import { AppointmentCard } from '../../components/AppointmentCard';
 import { EmptyState } from '../../components/EmptyState';
+import { ListRefreshControl } from '../../components/ListRefreshControl';
 import { useApp } from '../../contexts/AppContext';
 import { matchesSearch } from '../../utils/format';
 
-/** Início do barbeiro: próximos agendamentos da barbearia. */
+/** Início do barbeiro. Cabeçalho e busca ficam fixos; só a lista rola, e puxar para baixo atualiza. */
 export function BarberHome() {
   const navigation = useNavigation();
   const { myAppointments, getService, getUser } = useApp();
@@ -50,6 +51,7 @@ export function BarberHome() {
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32 }}
         ItemSeparatorComponent={() => <Box h={3} />}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<ListRefreshControl />}
         renderItem={({ item }) => (
           <AppointmentCard
             title={item.clientName}
